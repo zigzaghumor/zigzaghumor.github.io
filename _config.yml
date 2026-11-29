@@ -35,7 +35,7 @@ twitter: https://twitter.com/zigzaghumor
 # ------------------------------------------------------------------
 # Images
 # ------------------------------------------------------------------
-avatar: assets/img/avatar.gif
+avatar: assets/img/avatar.webp
 favicon: assets/img/favicon.png
 favicon_dark: assets/img/favicon-dark.png
 
