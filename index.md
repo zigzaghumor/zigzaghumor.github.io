@@ -4,7 +4,7 @@ lang: en
 translation_key: home
 title: Zhihang Zhao
 permalink: /
-description: Zhihang Zhao is a Business Intelligence Specialist and Data Analyst at Insta360, focusing on BI systems, analytics automation, and data-driven decision support.
+description: Zhihang Zhao is an AI Solution Manager at Insta360, focusing on enterprise AI platforms, agentic workflows, global growth, and business intelligence.
 ---
 
 {% include local/home-content.html %}

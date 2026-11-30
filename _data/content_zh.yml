@@ -1,47 +1,53 @@
 about:
   heading: 关于我
   paragraphs:
-    - "现就职于[影石 Insta360](https://www.insta360.com/)，担任商业智能专员与数据分析师，专注 BI 体系建设与业务增长洞察。"
-    - "工作涵盖数据分析、流程自动化与经营决策支持，服务市场、产品与电商等核心场景，致力于将复杂业务数据沉淀为清晰指标、稳定链路与可落地行动。"
+    - "现就职于[影石 Insta360](https://www.insta360.com/)，担任 AI 解决方案经理，专注企业级 AI 应用落地、智能体工作流与数据驱动的业务自动化。"
+    - "在影石两年多的时间里，先后经历海外投广增长、商业智能（BI）与企业 AI 解决方案岗位，结合商业分析与工程实践能力，推进业务流程自动化与分析体系建设。"
 
 skills:
   heading: 专业技能
   separator: "、"
   colon: "："
   groups:
-    - label: 数据分析与可视化
+    - label: AI 与智能体工程
       items:
-        - text: SQL
-        - text: Python
-          icon: fab fa-python
-        - text: Tableau
-        - text: Excel
-    - label: 数据平台与云服务
-      items:
-        - text: 阿里云 DataWorks
-        - text: AWS
-          icon: fab fa-aws
-    - label: AI 与智能体工作流
-      items:
+        - text: 智能体工作流编排
+        - text: MCP
         - text: Claude Code
         - text: OpenAI Codex
-        - text: 智能体工作流编排
+        - text: Python
+          icon: fab fa-python
+        - text: TypeScript / Node.js
+    - label: 数据平台与商业智能
+      items:
+        - text: SQL
+        - text: 阿里云 DataWorks
+        - text: BigQuery / GA4
+        - text: AWS
+          icon: fab fa-aws
+        - text: Tableau
+    - label: 海外增长与营销分析
+      items:
+        - text: 海外付费媒体分析
+        - text: 归因与漏斗建模
+        - text: AppsFlyer
+        - text: 投放运营与监测
     - label: 研究与开发工具
       items:
-        - text: Stata
-        - text: R
-          icon: fab fa-r-project
-        - text: Git
+        - text: Git / GitLab CI
           icon: fab fa-git-alt
         - text: Linux
           icon: fab fa-linux
+        - text: Stata
+        - text: R
+          icon: fab fa-r-project
         - text: Markdown
           icon: fab fa-markdown
         - text: LaTeX
     - label: 语言能力
       items:
         - text: 中文（母语）
-        - text: 英语（流利）
+        - text: 英语（流利，IELTS 7.0）
 
 education:
   heading: 教育经历
@@ -71,22 +77,25 @@ experience:
     - name: 影石 Insta360
       datetime: "2024-07"
       period: "2024.07 – 至今"
-      meta: "全职 · 总裁管理培训生"
+      meta: "全职 · 深圳"
       roles:
-        - title: 数据分析师 · BI 团队
-          summary: "建设 BI 系统与分析框架，支撑市场、产品与电商业务的日常监测与经营决策。"
+        - title: AI 解决方案经理 · 企业 AI 部（2026.05 – 至今）
+          summary: "专注企业级 AI 解决方案设计、AI 治理实践与面向业务团队的流程自动化落地。"
           bullets:
-            - "搭建付费媒体全链路 BI 看板与指标体系，贯通**曝光、点击、加购至支付**转化漏斗，提升投放监测、归因分析与复盘效率。"
-            - "基于 **Python** 与**飞书开放平台 API** 落地自动化人力分析链路，打通数据采集、清洗与预算/实际工时核算，提升资源规划精准度。"
-            - "构建云存储激励活动转化漏斗，追踪**曝光、领取、留存与付费转化**，定位核心流失节点并反哺激励策略迭代。"
-            - "从 **0 到 1** 搭建无人机新业务数据底座，覆盖序列号级物流与激活追踪、收入与连带率分析、实时销售监控、市场曝光及售后看板。"
-        - title: 广告与增长分析 · 广告团队
-          summary: "聚焦付费媒体增长，通过归因分析、投放策略优化与报表自动化提升投放回报。"
+            - "协同跨部门推进内部 AI 工具推广、需求收敛与业务赋能，支持业务团队搭建实用 AI 工作流。"
+            - "参与企业级 AI 场景评估与治理规范建设，开发可复用的智能体工作流、MCP 集成与内部提效工具。"
+            - "探索面向营销运营与数据分析场景的 AI 辅助原型和对话式分析能力，提升日常复盘与诊断效率。"
+        - title: 商业智能专员 · BI 部（2025.03 – 2026.05）
+          summary: "负责多云数据管道与商业智能指标体系建设，支撑新业务、海外营销、电商与运营决策。"
           bullets:
-            - "建立覆盖素材表现、受众分层与预算分配的 **TikTok** 广告监控与归因体系，助力 ROI 从 **6 提升至 10+**，带动收入增长 **290%**。"
-            - "协同产品、运营与研发团队，从零构建云存储应用广告投放漏斗，落地转化路径定义、追踪规范、预算分配机制与报表架构。"
-            - "主导**黑色星期五**与**圣诞节**大促分析支持，重构追踪体系并上线自动化看板，保障每日监测、异常预警与大促复盘。"
-            - "规范周报产出流程并实现达人广告命名自动化，统一归因口径，将人工报表工作量降低 **80%**。"
+            - "基于**阿里云**与 **AWS** 搭建端到端数据管道与核心 **Tableau** 看板，支撑新品上市、电商及海外营销分析。"
+            - "使用 **SQL** 与 **Python** 重构多渠道营销数据底表，并推进电商与投放日常报表自动化。"
+            - "构建订阅产品转化漏斗模型与跨部门运营数据管道，提升数据口径一致性与决策响应效率。"
+        - title: 海外投广与增长运营 · 市场中心（2024.07 – 2025.03）
+          summary: "负责海外付费媒体增长、达人营销优化、大促运营监测与云存储订阅产品归因分析。"
+          bullets:
+            - "负责海外主流社交平台的付费增长与达人内容投放策略优化。"
+            - "支持**黑色星期五**、**圣诞大促**等节点监测及 **Insta360+ 云存储**海外首发归因（**AppsFlyer**、**GA4**），并搭建日常投广提效工具。"
     - name: 北京小米科技有限责任公司
       datetime: "2022-02"
       period: "2022.02 – 2022.04"
@@ -102,6 +111,10 @@ honors:
   heading: 荣誉奖项
   divider: " · "
   items:
+    - datetime: "2026-09"
+      date: "2026.09"
+      title: "飞书企业 AI 架构师认证（首期班）"
+      award: 通过认证
     - datetime: "2020-11"
       date: "2020.11"
       title: "2020 年全国大学生数学建模竞赛（北京赛区）"

@@ -5,7 +5,7 @@ home:
   target: _data/content_zh.yml
   source_page: index.md
   target_page: zh/index.md
-  source_hash: 282bc4c376e05077e9d730bd3e8f6b35acd44aadc6ba9608baf803df4207f9d8
+  source_hash: 2299c612b249329a44205ae1f5b0dc8f15e770a7156adbb0f100837f5db5328e
 
 experience:
   en: /experience/
@@ -14,7 +14,7 @@ experience:
   target: _data/content_zh.yml
   source_page: experience.md
   target_page: zh/experience.md
-  source_hash: 282bc4c376e05077e9d730bd3e8f6b35acd44aadc6ba9608baf803df4207f9d8
+  source_hash: 2299c612b249329a44205ae1f5b0dc8f15e770a7156adbb0f100837f5db5328e
 
 honors:
   en: /honors/
@@ -23,4 +23,4 @@ honors:
   target: _data/content_zh.yml
   source_page: honors.md
   target_page: zh/honors.md
-  source_hash: 282bc4c376e05077e9d730bd3e8f6b35acd44aadc6ba9608baf803df4207f9d8
+  source_hash: 2299c612b249329a44205ae1f5b0dc8f15e770a7156adbb0f100837f5db5328e

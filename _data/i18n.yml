@@ -1,6 +1,6 @@
 en:
   seo:
-    keywords: zhihang zhao, zhao zhihang, zhaozhihang, zhihangzhao, business intelligence, data analyst, insta360
+    keywords: zhihang zhao, zhao zhihang, zhaozhihang, zhihangzhao, ai solution manager, enterprise ai, business intelligence, data analyst, insta360
   navigation:
     home: Home
     experience: Experience
@@ -13,7 +13,7 @@ en:
     switch_aria: Switch to the Chinese version
   profile:
     name: Zhihang Zhao
-    position: Business Intelligence Specialist
+    position: AI Solution Manager
     affiliation: Insta360
     portrait_alt: Portrait of Zhihang Zhao
   links:
@@ -37,13 +37,13 @@ en:
     title: Contact
     intro: Open to project collaborations, career conversations, and professional exchanges. Feel free to reach out by email or LinkedIn.
     collaboration: Collaboration
-    collaboration_detail: Analytics projects, BI architecture, and AI-assisted decision workflows
+    collaboration_detail: Enterprise AI systems, agentic workflows, BI architecture, and growth analytics
     collaboration_subject: Collaboration%20Inquiry
     career: Career Opportunities
-    career_detail: Data, BI, and strategy roles or team conversations
+    career_detail: AI product, strategy, general management, and data roles or team conversations
     career_subject: Career%20Opportunity
     connect: Professional Exchange
-    connect_detail: Industry perspectives, analytics practices, and ideas
+    connect_detail: Industry perspectives, AI engineering practices, and ideas
   back_to_top: Back to Top
   last_update: Last updated
   powered_by_prefix: "Powered by Jekyll and "
@@ -51,7 +51,7 @@ en:
 
 "zh-CN":
   seo:
-    keywords: Zhihang Zhao, 商业智能, 数据分析, 影石 Insta360, BI, 增长分析
+    keywords: Zhihang Zhao, AI 解决方案经理, 企业 AI, 智能体, 商业智能, 数据分析, 影石 Insta360, 海外增长
   navigation:
     home: 首页
     experience: 工作经历
@@ -64,7 +64,7 @@ en:
     switch_aria: 切换到英文版本
   profile:
     name: Zhihang Zhao
-    position: 商业智能专员 · 数据分析师
+    position: AI 解决方案经理 · 企业 AI
     affiliation: 影石 Insta360
     portrait_alt: Zhihang Zhao 的个人照片
   links:
@@ -88,13 +88,13 @@ en:
     title: 联系我
     intro: 欢迎通过邮件或 LinkedIn 就项目合作、职业机会及行业话题交流联系。
     collaboration: 项目合作
-    collaboration_detail: 数据分析、BI 体系建设与 AI 决策工作流
+    collaboration_detail: 企业级 AI 应用、智能体工作流、商业智能体系与增长分析
     collaboration_subject: "%E9%A1%B9%E7%9B%AE%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"
     career: 职业机会
-    career_detail: 数据、商业智能与战略分析相关岗位交流
+    career_detail: AI 产品、业务增长、商业智能与战略管理相关岗位交流
     career_subject: "%E8%81%8C%E4%B8%9A%E6%9C%BA%E4%BC%9A%E6%B2%9F%E9%80%9A"
     connect: 专业交流
-    connect_detail: 行业观察、分析实践与经验探讨
+    connect_detail: 行业观察、AI 工程实践与经验探讨
   back_to_top: 返回顶部
   last_update: 最近更新
   powered_by_prefix: "基于 Jekyll 与 "
