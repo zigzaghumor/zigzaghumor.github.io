@@ -13,6 +13,22 @@ pages = {
 }
 
 errors = []
+
+check_common_regressions = lambda do |relative_path, html|
+  unless html.include?(%(<meta name="viewport" content="width=device-width, initial-scale=1" />))
+    errors << "#{relative_path}: missing clean viewport meta tag"
+  end
+  errors << "#{relative_path}: legacy scale.fix.js script should not be present" if html.include?("scale.fix.js")
+  errors << "#{relative_path}: viewport must not restrict zoom with maximum-scale" if html.include?("maximum-scale")
+  errors << "#{relative_path}: legacy vanilla-back-to-top script should not be present" if html.include?("vanilla-back-to-top")
+  unless html.include?(%(<button type="button" id="back-to-top" hidden>))
+    errors << "#{relative_path}: missing native hidden back-to-top button"
+  end
+  unless html.match?(%r{<script\s+src="[^"]*assets/js/back-to-top\.js"\s+defer></script>})
+    errors << "#{relative_path}: missing deferred back-to-top.js script"
+  end
+end
+
 pages.each do |relative_path, (lang, canonical)|
   path = File.join(SITE, relative_path)
   unless File.file?(path)
@@ -21,6 +37,7 @@ pages.each do |relative_path, (lang, canonical)|
   end
 
   html = File.read(path, encoding: "UTF-8")
+  check_common_regressions.call(relative_path, html)
   errors << "#{relative_path}: incorrect html lang" unless html.include?(%(<html lang="#{lang}">))
   errors << "#{relative_path}: incorrect canonical" unless html.include?(%(rel="canonical" href="#{canonical}"))
   %w[en zh-CN x-default].each do |hreflang|
@@ -60,6 +77,7 @@ end
 not_found = File.join(SITE, "404.html")
 if File.file?(not_found)
   html = File.read(not_found, encoding: "UTF-8")
+  check_common_regressions.call("404.html", html)
   errors << "404.html: missing noindex meta tag" unless html.include?(%(name="robots" content="noindex"))
   errors << "404.html: missing error page content" unless html.include?(%(class="error-page"))
 else
