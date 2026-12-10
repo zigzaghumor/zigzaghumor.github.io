@@ -1,3 +1,5 @@
+{% assign page_lang = page.lang | default: site.lang | default: 'en' %}
+{% assign strings = site.data.i18n[page_lang] %}
 <footer>
   {% if site.imprint or site.data_protection %}
   <div class="site-footer-links">
@@ -14,4 +16,6 @@
     </p>
   </div>
   {% endif %}
+  <button type="button" id="back-to-top" hidden>{{ strings.back_to_top }}</button>
 </footer>
+<script src="{{ '/assets/js/back-to-top.js' | relative_url }}" defer></script>

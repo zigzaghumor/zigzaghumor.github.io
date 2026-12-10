@@ -676,8 +676,18 @@ section ul li i {
 
 /* ─── Back to top button ─── */
 #back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1;
+  display: block;
+  padding: 0;
   border: none;
   border-radius: 4px;
+  background-color: #13294B;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
   font-size: 13px;
   font-family: var(--font-sans);
   font-weight: 500;
@@ -690,9 +700,25 @@ section ul li i {
   transition: opacity 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
+#back-to-top[hidden] {
+  display: none;
+}
+
 #back-to-top:hover {
   opacity: 1;
   box-shadow: 0 4px 12px rgba(19, 41, 75, 0.35);
+}
+
+#back-to-top:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #back-to-top {
+    transition: none;
+  }
 }
 
 /* ─── Dark mode support ─── */
@@ -854,7 +880,7 @@ section ul li i {
   }
 
   #back-to-top {
-    background-color: #274775 !important;
+    background-color: #274775;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
   }
 }
