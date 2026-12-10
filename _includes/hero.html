@@ -4,7 +4,7 @@
 <header class="hero">
   {% if site.avatar %}
   <span class="image avatar">
-    <img src="{{ avatar_path | relative_url }}" alt="{{ strings.profile.portrait_alt }}" />
+    <img src="{{ avatar_path | relative_url }}" alt="{{ strings.profile.portrait_alt }}" width="124" height="124" fetchpriority="high" decoding="async" />
   </span>
   {% endif %}
 
