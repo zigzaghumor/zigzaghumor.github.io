@@ -1,8 +1,11 @@
 {% include local/head-seo.html %}
 
+{% if site.favicon_dark and site.favicon_dark != site.favicon %}
 <link rel="icon" media="(prefers-color-scheme: dark)" href="{{ site.favicon_dark | remove: './' | relative_url }}" type="image/png" />
 <link rel="icon" media="(prefers-color-scheme: light)" href="{{ site.favicon | remove: './' | relative_url }}" type="image/png" />
-<link rel="icon" href="{{ site.favicon | remove: './' | relative_url }}" type="image/png" />
+{% else %}
+<link rel="icon" href="{{ site.favicon | remove: './' | relative_url }}" type="image/png" sizes="48x48" />
+{% endif %}
 <meta name="theme-color" content="#13294B" />
 
 {% include font-links.html %}
