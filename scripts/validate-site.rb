@@ -56,22 +56,30 @@ pages.each do |relative_path, (lang, canonical)|
   end
   errors << "#{relative_path}: lang-target must declare lang=\"#{target_lang}\"" unless html.include?(%(<span class="lang-target" lang="#{target_lang}">))
   errors << "#{relative_path}: topnav DOM order must follow visual order (button.icon -> #myLinks -> language-link)" unless html.match?(/<button\b[^>]*class="icon".*?<div id="myLinks">.*?language-link/m)
-  unless html.include?("family=Crimson+Pro") && html.include?("family=Source+Sans+3") && html.include?("family=IBM+Plex+Mono")
+  unless html.include?("family=Source+Sans+3:wght@400;500;600;700") && html.include?("family=IBM+Plex+Mono:wght@500")
     errors << "#{relative_path}: upstream font stylesheets missing"
+  end
+  unless html.include?(%(rel="preload" as="style")) && html.include?(%(<noscript><link rel="stylesheet"))
+    errors << "#{relative_path}: Google Fonts stylesheet must load asynchronously with noscript fallback"
+  end
+  if html.include?("family=Ubuntu+Mono")
+    errors << "#{relative_path}: unused Ubuntu Mono font should not load"
+  end
+  if html.include?("family=Noto+Sans+SC") || html.include?("family=Noto+Serif+SC")
+    errors << "#{relative_path}: external Noto CJK font stylesheets should not load"
   end
 
   if lang == "zh-CN"
-    unless html.include?("family=Noto+Sans+SC")
-      errors << "#{relative_path}: Chinese Noto Sans SC font stylesheet missing"
-    end
-    if html.include?("family=Noto+Serif+SC")
-      errors << "#{relative_path}: unused Noto Serif SC stylesheet should not load on Chinese pages"
+    if html.include?("family=Crimson+Pro")
+      errors << "#{relative_path}: unused Crimson Pro font should not load on Chinese pages"
     end
     unless html.include?("商业智能")
       errors << "#{relative_path}: missing localized Chinese metadata"
     end
-  elsif html.include?("family=Noto+Sans+SC") || html.include?("family=Noto+Serif+SC")
-    errors << "#{relative_path}: Chinese fallback fonts should load only on Chinese pages"
+  else
+    unless html.include?("family=Crimson+Pro:ital,wght@0,400;0,600;1,500;1,600")
+      errors << "#{relative_path}: Crimson Pro font stylesheet missing on non-Chinese page"
+    end
   end
 end
 

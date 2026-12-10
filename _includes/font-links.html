@@ -1,7 +1,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,500;1,600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;family=Ubuntu+Mono&amp;display=swap">
 {% assign page_lang = page.lang | default: site.lang | default: 'en' %}
 {% if page_lang == 'zh-CN' %}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap">
+{% assign fonts_href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap' %}
+{% else %}
+{% assign fonts_href = 'https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,500;1,600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap' %}
 {% endif %}
+<link rel="preload" as="style" href="{{ fonts_href }}" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ fonts_href }}"></noscript>
