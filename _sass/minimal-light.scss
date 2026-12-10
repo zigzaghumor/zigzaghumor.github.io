@@ -24,7 +24,7 @@ body { -webkit-font-smoothing: antialiased; background-color: #fff; padding: 0px
 
 .github span { background-color: #000; }
 
-email { font-size: 13px; font-family: "Ubuntu Mono"; color: #666; }
+email { font-size: 13px; font-family: var(--font-mono); color: #666; }
 
 .icon-button i { background: none; color: white; height: 3.6rem; left: 0; line-height: 3.6rem; position: absolute; top: 0; -webkit-transition: all 0.3s; -moz-transition: all 0.3s; -o-transition: all 0.3s; transition: all 0.3s; width: 3.6rem; z-index: 10; }
 
@@ -188,7 +188,7 @@ footer { width: 242px; float: left; position: fixed; bottom: 30px; -webkit-font-
 
 .memberrole-line { display: block; line-height: 1.2; }
 
-.group-link { display: inline-block; margin-bottom: 24px; font-family: 'Ubuntu Mono', monospace; font-size: 0.85rem; color: #13294B; border: 1px solid #13294B; border-radius: 5px; padding: 4px 12px; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+.group-link { display: inline-block; margin-bottom: 24px; font-family: var(--font-mono); font-size: 0.85rem; color: #13294B; border: 1px solid #13294B; border-radius: 5px; padding: 4px 12px; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
 
 .group-link:hover { background-color: #13294B; color: #fff !important; text-decoration: none; }
 
