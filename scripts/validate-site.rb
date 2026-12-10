@@ -28,7 +28,7 @@ pages.each do |relative_path, (lang, canonical)|
   end
   errors << "#{relative_path}: missing hero header" unless html.include?(%(<header class="hero">))
   errors << "#{relative_path}: missing active navigation state" unless html.include?(%(aria-current="page"))
-  errors << "#{relative_path}: missing accessible language switch" unless html.include?("language-link") && html.include?("fa-language") && html.include?("hreflang=") && html.include?("lang-pair")
+  errors << "#{relative_path}: missing accessible language switch" unless html.include?("language-link") && html.include?("site-icon-language") && html.include?("hreflang=") && html.include?("lang-pair")
   errors << "#{relative_path}: language switch must remain visible before the collapsible links" unless html.match?(/language-link.*?<div id="myLinks">/m)
   unless html.include?("family=Crimson+Pro") && html.include?("family=Source+Sans+3") && html.include?("family=IBM+Plex+Mono")
     errors << "#{relative_path}: upstream font stylesheets missing"
