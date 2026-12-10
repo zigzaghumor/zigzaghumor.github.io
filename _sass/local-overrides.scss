@@ -3,6 +3,9 @@
   --font-serif: "Crimson Pro", Georgia, serif;
   --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --skip-bg: #13294B;
+  --date-ink: #5a6981;
+  --text-muted: #5a6577;
 }
 
 :lang(zh-CN) {
@@ -58,6 +61,12 @@ body {
   color: var(--navy);
 }
 
+main section p a:not(.hero-pill):not(.contact-action):not(.group-link):not(.slides),
+main section li:not(.news-toggle) a:not(.hero-pill):not(.contact-action):not(.group-link):not(.slides) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ─── Accessibility skip link ─── */
 .skip-link {
   position: fixed;
@@ -66,7 +75,7 @@ body {
   z-index: 1200;
   padding: 8px 14px;
   border-radius: 6px;
-  background: var(--navy);
+  background: var(--skip-bg);
   color: #fff;
   font-family: var(--font-sans);
   font-size: 0.9rem;
@@ -374,7 +383,7 @@ section ul li .site-icon {
 }
 
 .edu-loc {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 0.92em;
 }
 
@@ -421,7 +430,7 @@ section ul li .site-icon {
   font-variant-numeric: tabular-nums;
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(19, 41, 75, 0.65);
+  color: var(--date-ink);
   white-space: nowrap;
 }
 
@@ -483,6 +492,10 @@ section ul li .site-icon {
 }
 
 /* ─── Honors dated list ─── */
+.dated-list li > strong:first-child {
+  color: var(--date-ink);
+}
+
 .dated-list.honors-dated-list {
   --label-w: 5.4rem;
 }
@@ -614,7 +627,7 @@ section ul li .site-icon {
   margin: 28px 0 0;
   font-family: var(--font-sans);
   font-size: 0.82rem;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .page-meta small,
@@ -636,7 +649,7 @@ section ul li .site-icon {
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.4;
-  color: #777;
+  color: var(--text-muted);
   padding-bottom: 24px;
 }
 
@@ -675,7 +688,7 @@ section ul li .site-icon {
 
 .error-page .error-lead-secondary {
   font-size: 0.94rem;
-  color: #7b8494;
+  color: var(--text-muted);
 }
 
 .error-actions {
@@ -741,6 +754,9 @@ section ul li .site-icon {
     --orange-ink: #ff8c4a;
     --line: rgba(148, 197, 255, 0.18);
     --tint: rgba(255, 255, 255, 0.035);
+    --skip-bg: #274775;
+    --date-ink: #9ba8bd;
+    --text-muted: #939eb2;
   }
 
   html {
@@ -757,6 +773,13 @@ section ul li .site-icon {
   .topnav {
     background-color: #0f1f3a;
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .skip-link,
+  .skip-link:focus {
+    color: #fff;
+    border: 1px solid #6bc2ff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   }
 
   h1, h2, h3, h4, h5, h6,
@@ -793,13 +816,11 @@ section ul li .site-icon {
   .hero .hero-affil,
   .role-summary,
   :lang(zh-CN) .role-summary,
-  .edu-loc,
-  .error-page .error-lead {
+  .error-page .error-lead:not(.error-lead-secondary) {
     color: #b4bccb;
   }
 
-  .edu-loc::before,
-  .error-page .error-lead-secondary {
+  .edu-loc::before {
     color: #7d8799;
   }
 
@@ -822,12 +843,6 @@ section ul li .site-icon {
   section ul li i,
   section ul li .site-icon {
     color: #7cc4fa;
-  }
-
-  .dated-heading time,
-  .dated-row time,
-  .dated-list li > strong:first-child {
-    color: #9ba8bd;
   }
 
   .dated-list li:hover {
@@ -876,12 +891,6 @@ section ul li .site-icon {
 
   th, td {
     border-bottom-color: #2f3445;
-  }
-
-  .page-meta,
-  .page-footnote,
-  .site-footer-links {
-    color: #939eb2;
   }
 
   .page-footnote a {
