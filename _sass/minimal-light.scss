@@ -280,7 +280,8 @@ ul.sub-list li .note { display: block; font-size: 0.92em; }
 .hero .hero-affil a:hover { color: var(--navy); text-decoration: underline; }
 .hero .hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-pill { display: inline-flex; align-items: center; gap: 7px; font-family: 'Source Sans 3', sans-serif; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.02em; color: var(--navy); border: 1.5px solid var(--line); border-radius: 20px; padding: 4px 13px; line-height: 1.35; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
-.hero-pill i { font-size: 0.98rem; line-height: 1; }
+.hero-pill i,
+.hero-pill .site-icon { font-size: 0.98rem; line-height: 1; }
 .hero-pill:hover { background: var(--navy); border-color: var(--navy); color: #fff; text-decoration: none; transform: translateY(-1px); }
 .hero-links.icon-only .hero-pill span { display: none; }
 .hero-links.icon-only .hero-pill { padding: 6px 10px; }

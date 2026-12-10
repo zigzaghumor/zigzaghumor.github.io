@@ -189,6 +189,9 @@
     position: absolute;
     top: 0;
     left: 0;
+    display: block;
+    width: 1em;
+    height: 1em;
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
 

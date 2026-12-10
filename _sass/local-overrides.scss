@@ -343,8 +343,19 @@ h2.page-title {
   margin: 0 0 24px;
 }
 
+/* ─── Inline SVG icons ─── */
+.site-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
 /* ─── Skills list icon alignment ─── */
-section ul li i {
+section ul li i,
+section ul li .site-icon {
   color: var(--navy);
   font-size: 0.95em;
   margin-right: 3px;
@@ -553,7 +564,8 @@ section ul li i {
   gap: 8px;
 }
 
-.contact-action-head i {
+.contact-action-head i,
+.contact-action-head .site-icon {
   color: var(--orange-ink);
   font-size: 0.96rem;
   flex: 0 0 auto;
@@ -781,7 +793,8 @@ section ul li i {
     color: #fff;
   }
 
-  section ul li i {
+  section ul li i,
+  section ul li .site-icon {
     color: #7cc4fa;
   }
 
