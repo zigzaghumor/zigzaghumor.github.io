@@ -29,7 +29,16 @@ pages.each do |relative_path, (lang, canonical)|
   errors << "#{relative_path}: missing hero header" unless html.include?(%(<header class="hero">))
   errors << "#{relative_path}: missing active navigation state" unless html.include?(%(aria-current="page"))
   errors << "#{relative_path}: missing accessible language switch" unless html.include?("language-link") && html.include?("fa-language") && html.include?("hreflang=") && html.include?("lang-pair")
-  errors << "#{relative_path}: language switch must remain visible before the collapsible links" unless html.match?(/language-link.*?<div id="myLinks">/m)
+  target_lang = lang == "zh-CN" ? "en" : "zh-CN"
+  language_link_tag = html[/<a\b[^>]*class="[^"]*language-link[^"]*"[^>]*>/]
+  if language_link_tag.nil?
+    errors << "#{relative_path}: missing language-link anchor"
+  else
+    errors << "#{relative_path}: language-link anchor must not set lang" if language_link_tag.match?(/\slang=/)
+    errors << "#{relative_path}: language-link anchor must not override accessible name with aria-label" if language_link_tag.match?(/\baria-label=/)
+  end
+  errors << "#{relative_path}: lang-target must declare lang=\"#{target_lang}\"" unless html.include?(%(<span class="lang-target" lang="#{target_lang}">))
+  errors << "#{relative_path}: topnav DOM order must follow visual order (button.icon -> #myLinks -> language-link)" unless html.match?(/<button\b[^>]*class="icon".*?<div id="myLinks">.*?language-link/m)
   unless html.include?("family=Crimson+Pro") && html.include?("family=Source+Sans+3") && html.include?("family=IBM+Plex+Mono")
     errors << "#{relative_path}: upstream font stylesheets missing"
   end

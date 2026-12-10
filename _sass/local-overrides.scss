@@ -58,6 +58,18 @@ body {
   color: var(--navy);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ─── Accessibility skip link ─── */
 .skip-link {
   position: fixed;
@@ -106,7 +118,6 @@ body {
 }
 
 .topnav .nav-brand {
-  order: 1;
   margin-right: auto;
   color: #fff;
   font-family: var(--font-sans);
@@ -130,7 +141,6 @@ body {
 }
 
 .topnav #myLinks {
-  order: 2;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -145,7 +155,6 @@ body {
 }
 
 .topnav > .topnav-inner > a.language-link {
-  order: 3;
   margin-left: 8px;
   padding: 4px 11px;
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -195,7 +204,6 @@ body {
 }
 
 .topnav .icon {
-  order: 4;
   font-family: var(--font-sans);
 }
 
@@ -208,35 +216,32 @@ body {
 
 @media print, screen and (max-width: 960px) {
   .topnav-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     padding: 0 20px;
-    gap: 0 6px;
+    gap: 6px;
   }
 
   .topnav > .topnav-inner > a.language-link {
-    order: 2;
     margin-left: 0;
     padding: 4px 10px;
     font-size: 13.5px;
   }
 
   .topnav .icon {
-    order: 3;
     height: 48px;
     padding: 0 8px;
   }
 
   .topnav #myLinks {
-    order: 4;
-    flex: 1 0 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
   }
 
   .topnav #myLinks.open {
-    padding: 4px 0 12px;
+    padding: 4px 12px 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
   }
 
   .topnav #myLinks a.normal {
@@ -716,8 +721,12 @@ section ul li i {
     box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
   }
 
-  .topnav {
+  .topnav,
+  .topnav #myLinks {
     background-color: #0f1f3a;
+  }
+
+  .topnav {
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
   }
 
