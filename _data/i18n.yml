@@ -29,10 +29,15 @@ en:
     open_menu: Open navigation menu
     close_menu: Close navigation menu
     email: Send email to Zhihang Zhao
+    email_sr: Zhihang Zhao
     cv: Curriculum vitae (PDF)
+    cv_sr: (PDF)
     github: GitHub profile
+    github_sr: profile
     linkedin: LinkedIn profile
+    linkedin_sr: profile
     twitter: X profile
+    twitter_sr: profile
   contact:
     title: Contact
     intro: Open to project collaborations, career conversations, and professional exchanges. Feel free to reach out by email or LinkedIn.
@@ -80,10 +85,15 @@ en:
     open_menu: 打开导航菜单
     close_menu: 关闭导航菜单
     email: 给 Zhihang Zhao 发送邮件
+    email_sr: Zhihang Zhao
     cv: 个人简历（PDF）
+    cv_sr: （PDF）
     github: GitHub 主页
+    github_sr: 主页
     linkedin: LinkedIn 主页
+    linkedin_sr: 主页
     twitter: X 主页
+    twitter_sr: 主页
   contact:
     title: 联系我
     intro: 欢迎通过邮件或 LinkedIn 就项目合作、职业机会及行业话题交流联系。

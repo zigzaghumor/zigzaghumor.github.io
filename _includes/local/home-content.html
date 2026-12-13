@@ -14,7 +14,7 @@
 <ul class="skills-list">
   {% for group in copy.skills.groups %}
   <li>
-    <strong>{{ group.label }}{{ copy.skills.colon }}</strong>{% for item in group.items %}{% if forloop.index > 1 %}{{ copy.skills.separator }}{% endif %}{% if item.icon %}<span class="nowrap"><i class="{{ item.icon }}" aria-hidden="true"></i> {{ item.text }}</span>{% else %}{{ item.text }}{% endif %}{% endfor %}
+    <strong>{{ group.label }}{{ copy.skills.colon }}</strong>{% for item in group.items %}{% if forloop.index > 1 %}{{ copy.skills.separator }}{% endif %}{% if item.icon %}<span class="nowrap">{% include icon.html name=item.icon %} {{ item.text }}</span>{% else %}{{ item.text }}{% endif %}{% endfor %}
   </li>
   {% endfor %}
 </ul>
