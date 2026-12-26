@@ -8,6 +8,7 @@ require "open3"
 require "tmpdir"
 require "yaml"
 
+require_relative "check-spacing"
 require_relative "check-translations"
 require_relative "check-upstream-compat"
 require_relative "validate-site"
@@ -174,6 +175,63 @@ class GuardsTest < Minitest::Test
 
     up = UpstreamCompatChecker.validate_local(root: REPO_ROOT)
     assert_empty up[:errors], "Expected live repo upstream local guard to pass, got: #{up[:errors]}"
+
+    sp = SpacingChecker.validate(root: REPO_ROOT)
+    assert_empty sp, "Expected live repo 4px spacing & Gestalt guard to pass, got: #{sp}"
+  end
+
+  def test_spacing_checker_accepts_valid_4px_gestalt_tokens_and_sr_only_exemption
+    Dir.mktmpdir do |dir|
+      write_utf8(File.join(dir, "_sass", "local-overrides.scss"), <<~SCSS)
+        :root {
+          --space-0: 0px; --space-1: 4px; --space-2: 8px; --space-3: 12px;
+          --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+          --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+          --gap-inline-tight: var(--space-1);
+          --gap-intra: var(--space-2);
+          --gap-sub: var(--space-3);
+          --gap-group: var(--space-4);
+          --gap-nested-entry: var(--space-6);
+          --gap-entry: var(--space-8);
+          --gap-section: var(--space-12);
+        }
+        .sr-only {
+          margin: -1px;
+        }
+        .card {
+          padding: var(--space-4);
+          margin: 0 0 24px;
+        }
+      SCSS
+      assert_empty SpacingChecker.validate(root: dir)
+    end
+  end
+
+  def test_spacing_checker_rejects_inverted_gestalt_hierarchy_and_off_grid_pixels
+    Dir.mktmpdir do |dir|
+      write_utf8(File.join(dir, "_sass", "local-overrides.scss"), <<~SCSS)
+        :root {
+          --space-0: 0px; --space-1: 4px; --space-2: 8px; --space-3: 12px;
+          --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+          --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+          --gap-inline-tight: var(--space-4);
+          --gap-intra: var(--space-2);
+          --gap-sub: var(--space-3);
+          --gap-group: var(--space-4);
+          --gap-nested-entry: var(--space-6);
+          --gap-entry: var(--space-8);
+          --gap-section: var(--space-12);
+        }
+        .bad-card {
+          padding: 16px 17px;
+          gap: 6px;
+        }
+      SCSS
+      errs = SpacingChecker.validate(root: dir)
+      assert(errs.any? { |e| e.include?("Gestalt proximity violation") })
+      assert(errs.any? { |e| e.include?("17px is not a multiple of 4px") })
+      assert(errs.any? { |e| e.include?("6px is not a multiple of 4px") })
+    end
   end
 
   def test_translation_checker_handles_crlf_prerelease_dates_and_special_template_names

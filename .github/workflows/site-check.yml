@@ -30,6 +30,8 @@ jobs:
         run: ruby scripts/check-translations.rb
       - name: Check upstream isolation invariants
         run: ruby scripts/check-upstream-compat.rb
+      - name: Check 4px spacing and Gestalt proximity invariants
+        run: ruby scripts/check-spacing.rb
       - name: Build site
         run: bundle exec jekyll build
       - name: Validate localized output

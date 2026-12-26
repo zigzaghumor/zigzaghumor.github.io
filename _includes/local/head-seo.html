@@ -45,3 +45,41 @@
 <link rel="alternate" hreflang="zh-CN" href="{{ site.canonical }}{{ translations['zh-CN'] }}" />
 <link rel="alternate" hreflang="x-default" href="{{ site.canonical }}{{ translations.en }}" />
 {% endif %}
+{% assign normalized_mail = site.email | replace: ' (at) ', '@' | replace: '(at)', '@' | replace: ' [at] ', '@' | replace: '[at]', '@' | strip %}
+<script id="site-ui-data" type="application/json">
+{
+  "email": {{ normalized_mail | jsonify }},
+  "cv": {{ site.cv_link | relative_url | jsonify }},
+  "blog": "https://blog.zhihangzhao.com",
+  "linkedin": {{ site.linkedin | jsonify }},
+  "github": {{ site.github_link | jsonify }},
+  "routes": {
+    "en": {
+      "home": {{ '/' | relative_url | jsonify }},
+      "experience": {{ '/experience/' | relative_url | jsonify }},
+      "honors": {{ '/honors/' | relative_url | jsonify }},
+      "contact": {{ '/#contact' | relative_url | jsonify }}
+    },
+    "zh-CN": {
+      "home": {{ '/zh/' | relative_url | jsonify }},
+      "experience": {{ '/zh/experience/' | relative_url | jsonify }},
+      "honors": {{ '/zh/honors/' | relative_url | jsonify }},
+      "contact": {{ '/zh/#contact' | relative_url | jsonify }}
+    }
+  },
+  "i18n": {
+    "en": {
+      "nav": {{ site.data.i18n.en.navigation | jsonify }},
+      "commands": {{ site.data.i18n.en.commands | jsonify }},
+      "copiedEmail": {{ site.data.i18n.en.contact.copied_email | jsonify }},
+      "backToTop": {{ site.data.i18n.en.back_to_top | jsonify }}
+    },
+    "zh-CN": {
+      "nav": {{ site.data.i18n['zh-CN'].navigation | jsonify }},
+      "commands": {{ site.data.i18n['zh-CN'].commands | jsonify }},
+      "copiedEmail": {{ site.data.i18n['zh-CN'].contact.copied_email | jsonify }},
+      "backToTop": {{ site.data.i18n['zh-CN'].back_to_top | jsonify }}
+    }
+  }
+}
+</script>

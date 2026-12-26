@@ -49,6 +49,26 @@ en:
     career_subject: Career%20Opportunity
     connect: Professional Exchange
     connect_detail: Industry perspectives, AI engineering practices, and ideas
+    copy_email: Copy email
+    copied_email: Copied email address
+    mailto_hint: Opens mail client
+    external_hint: LinkedIn profile
+  commands:
+    trigger_label: Quick actions
+    dialog_title: Quick Actions & Navigation
+    search_placeholder: Jump to page, section, or action...
+    empty_state: No matching commands found.
+    reset_filter: Clear filter
+    group_navigate: Navigate
+    group_actions: Actions
+    jump_about: About Me
+    jump_skills: Skills
+    jump_education: Education
+    copy_email: Copy email address
+    open_cv: Open CV (PDF)
+    switch_lang: Switch to 中文
+    undo: Undo
+    lang_auto_zh: Switched 404 page to Chinese based on your language preference.
   back_to_top: Back to Top
   last_update: Last updated
   powered_by_prefix: "Powered by Jekyll and "
@@ -105,6 +125,26 @@ en:
     career_subject: "%E8%81%8C%E4%B8%9A%E6%9C%BA%E4%BC%9A%E6%B2%9F%E9%80%9A"
     connect: 专业交流
     connect_detail: 行业观察、AI 工程实践与经验探讨
+    copy_email: 复制邮箱
+    copied_email: 已复制邮箱地址
+    mailto_hint: 唤起邮件客户端
+    external_hint: 前往 LinkedIn
+  commands:
+    trigger_label: 快捷指令
+    dialog_title: 快捷跳转与指令
+    search_placeholder: 搜索页面、章节或操作...
+    empty_state: 未找到匹配的快捷指令。
+    reset_filter: 清空筛选
+    group_navigate: 页面与章节跳转
+    group_actions: 常用操作
+    jump_about: 关于我
+    jump_skills: 专业技能
+    jump_education: 教育经历
+    copy_email: 复制联系邮箱
+    open_cv: 打开简历（PDF）
+    switch_lang: 切换到 English
+    undo: 撤销
+    lang_auto_zh: 已根据语言偏好切换为中文提示。
   back_to_top: 返回顶部
   last_update: 最近更新
   powered_by_prefix: "基于 Jekyll 与 "
