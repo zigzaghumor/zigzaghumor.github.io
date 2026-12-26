@@ -1,17 +1,18 @@
 {% assign page_lang = page.lang | default: site.lang | default: 'en' %}
 {% assign strings = site.data.i18n[page_lang] %}
+{% assign contact_mail = site.email | replace: ' (at) ', '@' | replace: '(at)', '@' | replace: ' [at] ', '@' | replace: '[at]', '@' | strip %}
 <div class="contact-panel" id="contact" role="region" aria-labelledby="contact-title">
   <h2 id="contact-title">{{ strings.contact.title }}</h2>
   <p>{{ strings.contact.intro }}</p>
   <div class="contact-actions">
-    <a class="contact-action" href="mailto:{{ site.email }}?subject={{ strings.contact.collaboration_subject }}">
+    <a class="contact-action" href="mailto:{{ contact_mail }}?subject={{ strings.contact.collaboration_subject }}">
       <span class="contact-action-head">
         {% include icon.html name="handshake" %}
         <strong>{{ strings.contact.collaboration }}</strong>
       </span>
       <span class="contact-action-desc">{{ strings.contact.collaboration_detail }}</span>
     </a>
-    <a class="contact-action" href="mailto:{{ site.email }}?subject={{ strings.contact.career_subject }}">
+    <a class="contact-action" href="mailto:{{ contact_mail }}?subject={{ strings.contact.career_subject }}">
       <span class="contact-action-head">
         {% include icon.html name="briefcase" %}
         <strong>{{ strings.contact.career }}</strong>

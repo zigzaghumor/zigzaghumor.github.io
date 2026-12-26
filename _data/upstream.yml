@@ -1,9 +1,14 @@
 repository: yaoyao-liu/yaoyaoliu-homepage
 branch: main
 baseline: 4388ce7e737fb57dde4848228ef826c7e22284f5
+local_sync_commit: f6a7a1c66571adb0ec04cf3f0ad3abe9d9944647
 paths:
   - _layouts
   - _sass
   - assets/css
   - assets/js
   - _includes
+local_exclude:
+  - _includes/local
+  - _sass/local-overrides.scss
+  - assets/js/back-to-top.js
