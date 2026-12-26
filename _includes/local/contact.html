@@ -1,22 +1,32 @@
 {% assign page_lang = page.lang | default: site.lang | default: 'en' %}
 {% assign strings = site.data.i18n[page_lang] %}
+{% assign contact_mail = site.email | replace: ' (at) ', '@' | replace: '(at)', '@' | replace: ' [at] ', '@' | replace: '[at]', '@' | strip %}
 <div class="contact-panel" id="contact" role="region" aria-labelledby="contact-title">
-  <h2 id="contact-title">{{ strings.contact.title }}</h2>
+  <div class="contact-header">
+    <h2 id="contact-title">{{ strings.contact.title }}</h2>
+    <button type="button" class="email-copy-chip" data-copy-email="{{ contact_mail }}" data-label-default="{{ strings.contact.copy_email }}" data-label-copied="{{ strings.contact.copied_email }}">
+      {% include icon.html name="envelope" %}
+      <span class="email-copy-addr">{{ contact_mail }}</span>
+      <span class="email-copy-action">{{ strings.contact.copy_email }}</span>
+    </button>
+  </div>
   <p>{{ strings.contact.intro }}</p>
   <div class="contact-actions">
-    <a class="contact-action" href="mailto:{{ site.email }}?subject={{ strings.contact.collaboration_subject }}">
+    <a class="contact-action" href="mailto:{{ contact_mail }}?subject={{ strings.contact.collaboration_subject }}">
       <span class="contact-action-head">
         {% include icon.html name="handshake" %}
         <strong>{{ strings.contact.collaboration }}</strong>
       </span>
       <span class="contact-action-desc">{{ strings.contact.collaboration_detail }}</span>
+      <span class="contact-action-meta">{{ strings.contact.mailto_hint }}</span>
     </a>
-    <a class="contact-action" href="mailto:{{ site.email }}?subject={{ strings.contact.career_subject }}">
+    <a class="contact-action" href="mailto:{{ contact_mail }}?subject={{ strings.contact.career_subject }}">
       <span class="contact-action-head">
         {% include icon.html name="briefcase" %}
         <strong>{{ strings.contact.career }}</strong>
       </span>
       <span class="contact-action-desc">{{ strings.contact.career_detail }}</span>
+      <span class="contact-action-meta">{{ strings.contact.mailto_hint }}</span>
     </a>
     <a class="contact-action" href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">
       <span class="contact-action-head">
@@ -24,6 +34,7 @@
         <strong>{{ strings.contact.connect }}</strong>
       </span>
       <span class="contact-action-desc">{{ strings.contact.connect_detail }}</span>
+      <span class="contact-action-meta">{{ strings.contact.external_hint }} <span aria-hidden="true">↗</span></span>
     </a>
   </div>
 </div>
